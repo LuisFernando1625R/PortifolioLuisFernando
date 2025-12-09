@@ -1,259 +1,353 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfólio Luis Fernando - Desenvolvedor Full Stack</title>
-  <!-- Bootstrap CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #0a0e27;
-      color: #ffffff;
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfólio Luis Fernando - Desenvolvedor Full Stack</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #ffffff;
+        }
 
-    nav {
-      background: #1a1f3a !important;
-    }
+        /* Luzes decorativas */
+        .glow-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            animation: glow-bounce 15s ease-in-out infinite alternate;
+        }
 
-    nav a {
-      color: #6441a5 !important;
-      font-weight: 500;
-    }
+        @keyframes glow-bounce {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.15;
+            }
 
-    nav a:hover {
-      color: #9d4edd !important;
-    }
+            100% {
+                transform: translateY(-40px) scale(1.2);
+                opacity: 0.25;
+            }
+        }
 
-    .hero {
-      background: linear-gradient(135deg, #0a0e27, #1a1f3a);
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
+        /* Posições das luzes */
+        .glow-circle:nth-child(1) {
+            top: 30%;
+            left: 15%;
+            background: #9d4edd;
+            width: 200px;
+            height: 200px;
+            animation-delay: 0s;
+        }
 
-    .hero h1 {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-      animation: scaleIn 1s ease-out;
-    }
+        .glow-circle:nth-child(2) {
+            top: 60%;
+            left: 85%;
+            background: #6441a5;
+            width: 180px;
+            height: 180px;
+            animation-delay: 2s;
+        }
 
-    .hero p {
-      font-size: 1.2rem;
-      opacity: 0.8;
-    }
+        .glow-circle:nth-child(3) {
+            top: 80%;
+            left: 35%;
+            background: #9d4edd;
+            width: 160px;
+            height: 160px;
+            animation-delay: 4s;
+        }
 
-    .contact-section {
-      background: #1a1f3a;
-      padding: 5rem 2rem;
-    }
+        .glow-circle:nth-child(4) {
+            top: 40%;
+            left: 70%;
+            background: #6441a5;
+            width: 220px;
+            height: 220px;
+            animation-delay: 6s;
+        }
 
-    .contact-card {
-      background: #252b42;
-      border-radius: 15px;
-      padding: 2rem;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+        .glow-circle:nth-child(5) {
+            top: 15%;
+            left: 60%;
+            background: #9d4edd;
+            width: 150px;
+            height: 150px;
+            animation-delay: 8s;
+        }
 
-    .contact-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 10px 25px rgba(100, 65, 165, 0.3);
-    }
+        nav {
+            background: #1a1f3a !important;
+        }
 
-    .contact-card i {
-      font-size: 3rem;
-      color: #6441a5;
-      margin-bottom: 1rem;
-    }
+        nav a {
+            color: #6441a5 !important;
+            font-weight: 500;
+        }
 
-    .contact-card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
-      color: #b0b8c8;
-    }
+        nav a:hover {
+            color: #9d4edd !important;
+        }
 
-    .contact-card p {
-      font-size: 1.1rem;
-      margin-bottom: 1rem;
-      color: #d1d8e0;
-    }
+        .hero {
+            background: linear-gradient(135deg, #0a0e27, #1a1f3a);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
 
-    .counter {
-      font-size: 1.1rem;
-      color: #9d4edd;
-      font-weight: 600;
-    }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: scaleIn 1s ease-out;
+        }
 
-    .btn-custom {
-      background-color: #6441a5;
-      color: white;
-      border-radius: 25px;
-      font-size: 1rem;
-      padding: 0.6rem 2rem;
-    }
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
 
-    .btn-custom:hover {
-      background-color: #9d4edd;
-    }
+        .contact-section {
+            background: #1a1f3a;
+            padding: 5rem 2rem;
+        }
 
-    footer {
-      background: #0a0e27;
-      padding: 2rem;
-      text-align: center;
-      font-size: 0.9rem;
-      color: #6441a5;
-    }
+        .contact-card {
+            background: #252b42;
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-    @keyframes scaleIn {
-      0% {
-        transform: scale(0.8);
-        opacity: 0;
-      }
-      100% {
-        transform: scale(1);
-        opacity: 1;
-      }
-    }
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(100, 65, 165, 0.3);
+        }
 
-    @media (max-width: 768px) {
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+        .contact-card i {
+            font-size: 3rem;
+            color: #6441a5;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #b0b8c8;
+        }
+
+        .contact-card p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #d1d8e0;
+        }
+
+        .counter {
+            font-size: 1.1rem;
+            color: #9d4edd;
+            font-weight: 600;
+        }
+
+        .btn-custom {
+            background-color: #6441a5;
+            color: white;
+            border-radius: 25px;
+            font-size: 1rem;
+            padding: 0.6rem 2rem;
+        }
+
+        .btn-custom:hover {
+            background-color: #9d4edd;
+        }
+
+        footer {
+            background: #0a0e27;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6441a5;
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
+    <!-- Luzes decorativas -->
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
 
-  <!-- Navigation -->
-  <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container">
-      <a class="navbar-brand" href="#">Luis Fernando</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#about">Sobre</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contato</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
 
-  <!-- Hero Section -->
-  <section class="hero" id="hero">
-    <div class="container">
-      <h1 class="text-center">Bem-vindo ao meu Portfólio</h1>
-      <p class="text-center text-muted">Desenvolvedor Full Stack | Criei isso especialmente para você</p>
-    </div>
-  </section>
+            <!-- Nome à esquerda -->
+            <a class="navbar-brand" href="#">Luis Fernando</a>
 
-  <!-- Contact Section -->
-  <section class="contact-section" id="contact">
-    <div class="container text-center">
-      <h2 class="mb-5">Meios de Contato</h2>
-      <div class="row row-cols-1 row-cols-md-3 g-4 contact-grid">
-        <!-- Email Card -->
-        <div class="col">
-          <div class="contact-card text-center">
-            <i class="fas fa-envelope"></i>
-            <h3>Email</h3>
-            <p>luisfernando1625r@gmail.com</p>
-            <p class="counter" id="email-counter">Mensagens: 0</p>
-            <a href="mailto:luisfernando1625r@gmail.com"><button class="btn btn-custom" onclick="trackInteraction('email')">Enviar Mensagem</button></a>
-          </div>
+            <!-- Botão mobile -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Links à direita -->
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+                    <!--<li class="nav-item"><a class="nav-link" href="#about">Sobre</a></li>-->
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contato</a></li>
+                </ul>
+            </div>
+
         </div>
+    </nav>
 
-        <!-- WhatsApp Card -->
-        <div class="col">
-          <div class="contact-card text-center">
-            <i class="fab fa-whatsapp"></i>
-            <h3>WhatsApp</h3>
-            <p>55 11 98483-4507</p>
-            <p class="counter" id="whatsapp-counter">Mensagens: 0</p>
-            <a href="https://wa.me/5511984834507"><button class="btn btn-custom" onclick="trackInteraction('whatsapp')">Enviar Mensagem</button></a>
-          </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <h1 class="text-center">Bem-vindo ao meu Portfólio!</h1>
+            <p class="text-center ">Aspirante a desenvolvedor Full Stack | Criei isso especialmente para você!</p>
         </div>
+    </section>
 
-        <!-- LinkedIn Card -->
-        <div class="col">
-          <div class="contact-card text-center">
-            <i class="fab fa-linkedin"></i>
-            <h3>LinkedIn</h3>
-            <p>linkedin.com/in/luis-fernando1625r</p>
-            <p class="counter" id="linkedin-counter">Acessos: 0</p>
-            <a href="https://www.linkedin.com/in/luis-fernando1625r/"><button class="btn btn-custom" onclick="trackInteraction('linkedin')">Acessar</button></a>
-          </div>
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container text-center">
+            <h2 class="mb-5">Meios de Contato</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4 contact-grid">
+                <!-- Email Card -->
+                <div class="col">
+                    <div class="contact-card text-center">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p>luisfernando1625r@gmail.com</p>
+                        <p class="counter" id="email-counter">Mensagens: 0</p>
+                        <a href="mailto:luisfernando1625r@gmail.com
+?subject=Contato do Portifólio
+&body=Olá, vim atraves do seu portifolio! Poderiamos conversar?" target="_blank"><button class="btn btn-custom"
+                                onclick="trackInteraction('email')">Enviar Mensagem</button></a>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Card -->
+                <div class="col">
+                    <div class="contact-card text-center">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp</h3>
+                        <p>55 11 98483-4507</p>
+                        <p class="counter" id="whatsapp-counter">Mensagens: 0</p>
+                        <a href="https://wa.me/5511984834507
+?text=Olá, vim atraves do seu portifolio! Poderiamos conversar?" target="_blank"><button class="btn btn-custom"
+                                onclick="trackInteraction('whatsapp')">Enviar Mensagem</button></a>
+                    </div>
+                </div>
+
+                <!-- LinkedIn Card -->
+                <div class="col">
+                    <div class="contact-card text-center">
+                        <i class="fab fa-linkedin"></i>
+                        <h3>LinkedIn</h3>
+                        <p>linkedin.com/in/luis-fernando1625r</p>
+                        <p class="counter" id="linkedin-counter">Acessos: 0</p>
+                        <a href="https://www.linkedin.com/in/luis-fernando1625r/" target="_blank"><button
+                                class="btn btn-custom" onclick="trackInteraction('linkedin')">Acessar</button></a>
+                    </div>
+                </div>
+
+                <!-- GitHub Card -->
+                <div class="col">
+                    <div class="contact-card text-center">
+                        <i class="fab fa-github"></i>
+                        <h3>GitHub</h3>
+                        <p>github.com/luisfernando1625r</p>
+                        <p class="counter" id="github-counter">Acessos: 0</p>
+                        <a href="https://github.com/LuisFernando1625R" target="_blank"><button class="btn btn-custom"
+                                onclick="trackInteraction('github')">Acessar</button></a>
+                    </div>
+                </div>
+
+                <!-- Download CV Card -->
+                <div class="col">
+                    <div class="contact-card text-center">
+                        <i class="fas fa-download"></i>
+                        <h3>Download CV</h3>
+                        <p>Curriculum Vitae em PDF</p>
+                        <p class="counter" id="download-counter">Downloads: 0</p>
+                        <a href="luis-fernando-curriculo-estagio.pdf" target="_blank" download><button
+                                class="btn btn-custom" onclick="trackInteraction('download')">Baixar CV</button></a>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <!-- GitHub Card -->
-        <div class="col">
-          <div class="contact-card text-center">
-            <i class="fab fa-github"></i>
-            <h3>GitHub</h3>
-            <p>github.com/luisfernando1625r</p>
-            <p class="counter" id="github-counter">Acessos: 0</p>
-            <a href="https://github.com/LuisFernando1625R"><button class="btn btn-custom" onclick="trackInteraction('github')">Acessar</button></a>
-          </div>
-        </div>
+    <!-- Footer -->
+    <footer class="text-center">
+        &copy; 2025 Luis Fernando - Todos os direitos reservados
+    </footer>
 
-        <!-- Download CV Card -->
-        <div class="col">
-          <div class="contact-card text-center">
-            <i class="fas fa-download"></i>
-            <h3>Download CV</h3>
-            <p>Curriculum Vitae em PDF</p>
-            <p class="counter" id="download-counter">Downloads: 0</p>
-            <a href="curriculo-luis-fernando.pdf.pdf" download><button class="btn btn-custom" onclick="trackInteraction('download')">Baixar CV</button></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Footer -->
-  <footer class="text-center">
-    &copy; 2025 Luis Fernando - Todos os direitos reservados
-  </footer>
+    <script>
+        let counters = {
+            email: parseInt(localStorage.getItem('emailCounter')) || 0,
+            whatsapp: parseInt(localStorage.getItem('whatsappCounter')) || 0,
+            linkedin: parseInt(localStorage.getItem('linkedinCounter')) || 0,
+            github: parseInt(localStorage.getItem('githubCounter')) || 0,
+            download: parseInt(localStorage.getItem('downloadCounter')) || 0
+        };
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        function updateDisplay() {
+            document.getElementById('email-counter').textContent = `Mensagens: ${counters.email}`;
+            document.getElementById('whatsapp-counter').textContent = `Mensagens: ${counters.whatsapp}`;
+            document.getElementById('linkedin-counter').textContent = `Acessos: ${counters.linkedin}`;
+            document.getElementById('github-counter').textContent = `Acessos: ${counters.github}`;
+            document.getElementById('download-counter').textContent = `Downloads: ${counters.download}`;
+        }
 
-  <script>
-    let counters = {
-      email: parseInt(localStorage.getItem('emailCounter')) || 0,
-      whatsapp: parseInt(localStorage.getItem('whatsappCounter')) || 0,
-      linkedin: parseInt(localStorage.getItem('linkedinCounter')) || 0,
-      github: parseInt(localStorage.getItem('githubCounter')) || 0,
-      download: parseInt(localStorage.getItem('downloadCounter')) || 0
-    };
+        function trackInteraction(type) {
+            counters[type]++;
+            localStorage.setItem(`${type}Counter`, counters[type]);
+            updateDisplay();
 
-    function updateDisplay() {
-      document.getElementById('email-counter').textContent = `Mensagens: ${counters.email}`;
-      document.getElementById('whatsapp-counter').textContent = `Mensagens: ${counters.whatsapp}`;
-      document.getElementById('linkedin-counter').textContent = `Acessos: ${counters.linkedin}`;
-      document.getElementById('github-counter').textContent = `Acessos: ${counters.github}`;
-      document.getElementById('download-counter').textContent = `Downloads: ${counters.download}`;
-    }
+            const counter = document.getElementById(`${type}-counter`);
+            counter.style.animation = 'none';
+            void counter.offsetWidth;
+            counter.style.animation = 'scaleIn 0.5s ease-out';
+        }
 
-    function trackInteraction(type) {
-      counters[type]++;
-      localStorage.setItem(`${type}Counter`, counters[type]);
-      updateDisplay();
-
-      const counter = document.getElementById(`${type}-counter`);
-      counter.style.animation = 'none';
-      void counter.offsetWidth;
-      counter.style.animation = 'scaleIn 0.5s ease-out';
-    }
-
-    updateDisplay();
-  </script>
+        updateDisplay();
+    </script>
 </body>
+
 </html>
